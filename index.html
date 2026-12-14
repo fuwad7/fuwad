@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f5" />
+  <meta name="description" content="Fuad Hasan — Software Engineer focused on backend development, Java, Spring Boot and modern web applications." />
+  <title>Fuad Hasan — Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f7f7f5;
+      --paper-2: #eeeeec;
+      --ink: #111111;
+      --muted: #777773;
+      --line: #d9d9d5;
+      --dark: #171716;
+      --white: #fff;
+      --mono: "DM Mono", monospace;
+      --display: "Space Grotesk", "Inter", sans-serif;
+      --body: "Inter", Arial, sans-serif;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--ink); color: var(--paper); }
+    .progress { position: fixed; z-index: 1000; top: 0; left: 0; width: 0; height: 2px; background: var(--ink); }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
+    .section { padding: 112px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 48px; }
+    .section-head h2 { max-width: 740px; margin: 16px 0 0; font: 600 clamp(38px, 6vw, 72px)/.98 var(--display); letter-spacing: -.065em; }
+    .section-index { color: var(--muted); font: 11px var(--mono); letter-spacing: .08em; white-space: nowrap; padding-bottom: 7px; }
+
+    /* Navigation */
+    .nav-shell { position: sticky; z-index: 100; top: 0; background: rgba(247,247,245,.88); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(217,217,213,.8); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font: 700 17px var(--display); letter-spacing: -.06em; }
+    .brand span { color: #92928d; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { position: relative; color: #5e5e59; font-size: 12px; transition: color .2s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -7px; width: 100%; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--ink); border-radius: 2px; font-size: 11px; transition: background .2s ease, color .2s ease; }
+    .nav-cta:hover { background: var(--ink); color: var(--paper); }
+    .menu-toggle { display: none; border: 0; background: none; padding: 8px; cursor: pointer; }
+
+    /* Hero */
+    .hero { min-height: min(800px, calc(100svh - 76px)); padding: 76px 0 66px; display: flex; align-items: center; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(320px, .94fr); align-items: center; gap: 35px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 27px; color: #656560; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #777; box-shadow: 0 0 0 4px #e6e6e2; }
+    .hero h1 { max-width: 760px; margin: 0; font: 600 clamp(58px, 8.2vw, 112px)/.89 var(--display); letter-spacing: -.085em; }
+    .hero h1 .line { display: block; }
+    .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.3px var(--ink); }
+    .hero-description { max-width: 450px; margin: 30px 0 0; color: #656560; font-size: 14px; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; gap: 22px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 48px; padding: 0 18px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); font-size: 11px; transition: transform .2s ease, background .2s ease, color .2s ease; }
+    .button:hover { transform: translateY(-3px); background: transparent; color: var(--ink); }
+    .text-link { display: inline-flex; gap: 9px; align-items: center; font-size: 11px; color: #555550; }
+    .text-link span { transition: transform .2s ease; }
+    .text-link:hover span { transform: translate(3px,-3px); }
+    .hero-meta { display: flex; gap: 28px; margin-top: 62px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .meta-item { display: flex; flex-direction: column; gap: 6px; }
+    .meta-item strong { font: 600 13px var(--display); }
+    .meta-item small { color: var(--muted); font: 9px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .hero-art { position: relative; min-height: 490px; display: grid; place-items: center; isolation: isolate; }
+    .art-halo { position: absolute; width: min(100%, 475px); aspect-ratio: 1; border: 1px solid #deded9; border-radius: 50%; }
+    .art-halo::before, .art-halo::after { content: ""; position: absolute; inset: 9%; border: 1px solid #e4e4e0; border-radius: 50%; }
+    .art-halo::after { inset: 19%; border-style: dashed; opacity: .8; }
+    .orb { position: relative; width: min(68%, 310px); aspect-ratio: 1; border-radius: 49% 51% 48% 52% / 44% 43% 57% 56%; background: radial-gradient(ellipse at 32% 24%, #fff 0 5%, #e7e7e3 17%, #bcbcb7 37%, #777772 61%, #292927 83%, #111 100%); box-shadow: inset -22px -26px 40px rgba(0,0,0,.35), inset 18px 15px 35px rgba(255,255,255,.72), 25px 35px 55px rgba(0,0,0,.13); transform: rotate(-27deg); animation: float 8s ease-in-out infinite; }
+    .orb::before { content: ""; position: absolute; width: 66%; height: 20%; top: 12%; left: 12%; border-radius: 50%; background: rgba(255,255,255,.48); filter: blur(19px); transform: rotate(-35deg); }
+    .orb::after { content: ""; position: absolute; inset: 13%; border: 1px solid rgba(255,255,255,.26); border-radius: 50%; transform: rotate(38deg) scaleX(.68); }
+    .orbit { position: absolute; width: 112%; height: 34%; border: 1px solid #777772; border-radius: 50%; transform: rotate(-32deg); }
+    .orbit.two { width: 120%; height: 48%; transform: rotate(58deg); border-color: #c7c7c2; }
+    .art-note { position: absolute; font: 9px var(--mono); letter-spacing: .1em; color: #777772; text-transform: uppercase; }
+    .art-note.top { top: 14%; right: 0; }
+    .art-note.bottom { bottom: 13%; left: 1%; }
+    .scroll-note { position: absolute; right: 0; bottom: 18px; display: flex; align-items: center; gap: 12px; color: var(--muted); font: 9px var(--mono); letter-spacing: .13em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .scroll-note::after { content: ""; width: 1px; height: 42px; background: #aaa; }
+    @keyframes float { 0%,100% { transform: rotate(-27deg) translateY(0); } 50% { transform: rotate(-22deg) translateY(-13px); } }
+
+    /* Intro strip */
+    .intro-strip { padding: 25px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .strip-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 28px; color: #777772; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .strip-inner span { display: inline-flex; align-items: center; gap: 12px; }
+    .strip-inner span::before { content: "✳"; color: #aaa; font-size: 13px; }
+
+    /* Projects */
+    .projects { background: var(--paper-2); }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px 24px; }
+    .project-card { min-width: 0; }
+    .project-visual { position: relative; min-height: 300px; aspect-ratio: 1.48; overflow: hidden; background: #d9d9d5; display: grid; place-items: center; }
+    .project-visual::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(0,0,0,.05); pointer-events: none; }
+    .visual-one { background: #20201f; }
+    .visual-one .window { width: 74%; height: 65%; padding: 13px; background: #f3f3f0; box-shadow: 15px 20px 40px rgba(0,0,0,.22); transform: rotate(-4deg); }
+    .window-bar { display: flex; gap: 4px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+    .window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #999; }
+    .window-content { display: grid; grid-template-columns: 26% 1fr; gap: 9px; height: calc(100% - 16px); padding-top: 10px; }
+    .window-sidebar { background: #e3e3df; }
+    .window-lines { display: flex; flex-direction: column; gap: 7px; }
+    .window-lines b { height: 7px; width: 55%; background: #b8b8b2; }
+    .window-lines span { height: 28px; background: #e7e7e3; }
+    .window-lines span:nth-of-type(2) { width: 80%; }
+    .visual-two { background: #deded9; }
+    .stack-shape { position: relative; width: 180px; height: 180px; transform: rotate(-32deg) skew(8deg, 8deg); }
+    .stack-shape span { position: absolute; left: 0; width: 180px; height: 65px; border: 1px solid #282826; background: linear-gradient(135deg,#f7f7f4,#a7a7a1); box-shadow: 0 13px 19px rgba(0,0,0,.1); }
+    .stack-shape span:nth-child(1) { top: 0; }
+    .stack-shape span:nth-child(2) { top: 43px; filter: brightness(.92); }
+    .stack-shape span:nth-child(3) { top: 86px; filter: brightness(.82); }
+    .visual-three { background: #c8c8c2; }
+    .code-sheet { width: 72%; padding: 22px; background: #171716; color: #e9e9e4; box-shadow: 20px 23px 30px rgba(0,0,0,.18); transform: rotate(3deg); }
+    .code-sheet small { display: block; margin-bottom: 15px; color: #9c9c95; font: 9px var(--mono); }
+    .code-sheet i { display: block; height: 5px; margin: 9px 0; background: #777772; opacity: .8; }
+    .code-sheet i:nth-of-type(2n) { width: 72%; margin-left: 15px; }
+    .code-sheet i:nth-of-type(3n) { width: 54%; margin-left: 30px; }
+    .visual-four { background: #e8e8e4; }
+    .four-circle { width: 190px; aspect-ratio: 1; border: 1px solid #111; border-radius: 50%; position: relative; }
+    .four-circle::before, .four-circle::after { content: ""; position: absolute; inset: 19px -18px; border: 1px solid #777; border-radius: 50%; transform: rotate(58deg); }
+    .four-circle::after { transform: rotate(-58deg); inset: 35px -4px; }
+    .project-number { position: absolute; top: 17px; left: 18px; color: rgba(255,255,255,.66); font: 10px var(--mono); z-index: 2; }
+    .visual-two .project-number, .visual-four .project-number { color: #666; }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 19px 0 9px; }
+    .project-meta h3 { margin: 0; font: 600 22px var(--display); letter-spacing: -.045em; }
+    .project-type { color: var(--muted); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .project-desc { max-width: 490px; margin: 0; color: #686863; font-size: 12px; line-height: 1.8; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { padding: 6px 9px; border: 1px solid #cecec8; color: #5e5e59; font: 9px var(--mono); }
+    .project-footnote { margin-top: 42px; color: var(--muted); font: 10px var(--mono); line-height: 1.7; }
+
+    /* Expertise */
+    .expertise-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
+    .expertise-intro { max-width: 320px; color: #666660; font-size: 13px; line-height: 1.9; }
+    .skill-list { border-top: 1px solid var(--line); }
+    .skill-row { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 22px; padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .skill-num { color: #999993; font: 10px var(--mono); }
+    .skill-row h3 { margin: 0; font: 500 21px var(--display); letter-spacing: -.04em; }
+    .skill-row p { margin: 5px 0 0; color: #777772; font-size: 11px; }
+    .skill-arrow { font-size: 18px; color: #777772; transition: transform .2s ease; }
+    .skill-row:hover .skill-arrow { transform: translate(4px,-4px); color: var(--ink); }
+
+    /* Experience */
+    .experience { background: #171716; color: var(--paper); border-color: #343431; }
+    .experience .eyebrow, .experience .section-index { color: #a3a39c; }
+    .experience .section-head h2 { color: var(--paper); }
+    .timeline { border-top: 1px solid #41413d; }
+    .timeline-item { display: grid; grid-template-columns: 190px 1fr 28px; gap: 36px; padding: 31px 0; border-bottom: 1px solid #41413d; }
+    .timeline-date { color: #a3a39c; font: 10px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .timeline-content h3 { margin: 0; font: 500 23px var(--display); letter-spacing: -.04em; }
+    .timeline-content .org { margin-top: 5px; color: #b2b2ac; font-size: 11px; }
+    .timeline-content p { max-width: 620px; margin: 13px 0 0; color: #a0a09a; font-size: 12px; line-height: 1.8; }
+    .timeline-mark { color: #92928b; font: 12px var(--mono); }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 90px; align-items: start; }
+    .about-statement { font: 500 clamp(28px, 4vw, 44px)/1.18 var(--display); letter-spacing: -.055em; }
+    .about-statement em { color: #969690; font-style: normal; }
+    .about-copy { max-width: 540px; color: #656560; font-size: 13px; line-height: 1.95; }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 35px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .fact small { display: block; color: var(--muted); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .fact strong { display: block; margin-top: 9px; font: 500 14px var(--display); }
+
+    /* Contact */
+    .contact { padding: 108px 0 38px; background: #e9e9e5; border-top: 1px solid var(--line); }
+    .contact-main { display: flex; justify-content: space-between; align-items: end; gap: 40px; padding-bottom: 76px; }
+    .contact h2 { max-width: 760px; margin: 15px 0 0; font: 600 clamp(50px, 8vw, 100px)/.9 var(--display); letter-spacing: -.08em; }
+    .contact h2 span { color: #898983; }
+    .contact-aside { max-width: 220px; color: #686863; font-size: 12px; line-height: 1.8; }
+    .contact-aside .button { margin-top: 20px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; border-top: 1px solid #cecec8; color: #777772; font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer a:hover { color: var(--ink); }
+
+    /* Reveal and responsive */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .wrap { width: min(var(--max), calc(100% - 44px)); }
+      .hero-grid { grid-template-columns: 1fr  .8fr; gap: 10px; }
+      .hero h1 { font-size: clamp(55px, 9vw, 86px); }
+      .hero-art { min-height: 390px; }
+      .expertise-grid, .about-grid { gap: 45px; }
+      .timeline-item { grid-template-columns: 145px 1fr 20px; gap: 22px; }
+    }
+    @media (max-width: 680px) {
+      html { scroll-padding-top: 72px; }
+      .wrap { width: calc(100% - 38px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+      .nav-links { position: fixed; top: 68px; left: 0; right: 0; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 19px 22px; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-12px); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+      .nav-links.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+      .nav-links a { padding: 15px 3px; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .nav-links a::after { display: none; }
+      .nav-cta { margin-top: 15px; justify-content: center; }
+      .hero { min-height: auto; padding: 68px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(57px, 15vw, 88px); }
+      .hero-description { max-width: 390px; font-size: 13px; }
+      .hero-meta { margin-top: 42px; gap: 20px; }
+      .hero-art { min-height: 330px; margin-top: 12px; }
+      .art-halo { width: 320px; max-width: 90%; }
+      .orb { width: 205px; }
+      .scroll-note { display: none; }
+      .section { padding: 76px 0; }
+      .section-head { margin-bottom: 32px; }
+      .section-head h2 { font-size: clamp(38px, 11vw, 58px); }
+      .section-index { display: none; }
+      .strip-inner { justify-content: flex-start; gap: 13px 20px; font-size: 9px; }
+      .project-grid { grid-template-columns: 1fr; gap: 35px; }
+      .project-visual { min-height: 245px; }
+      .project-meta h3 { font-size: 20px; }
+      .expertise-grid, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .expertise-intro { max-width: 470px; }
+      .skill-row { grid-template-columns: 34px 1fr auto; gap: 13px; padding: 19px 0; }
+      .skill-row h3 { font-size: 19px; }
+      .timeline-item { grid-template-columns: 1fr 20px; gap: 10px; padding: 25px 0; }
+      .timeline-date { grid-column: 1 / -1; margin-bottom: 4px; }
+      .timeline-content h3 { font-size: 21px; }
+      .about-statement { font-size: 34px; }
+      .contact { padding: 78px 0 28px; }
+      .contact-main { flex-direction: column; align-items: flex-start; padding-bottom: 54px; }
+      .contact h2 { font-size: clamp(54px, 15vw, 82px); }
+      .contact-aside { max-width: 350px; }
+      .footer { flex-wrap: wrap; font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="nav-shell">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Fuad Hasan home">FUAD<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h18M3 17h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#work">Work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="availability reveal">Software Engineer · Backend Focus</div>
+          <h1 class="reveal delay-1"><span class="line">Engineering</span><span class="line outline">digital</span><span class="line">experiences.</span></h1>
+          <p class="hero-description reveal delay-2">I build reliable software, thoughtful APIs and practical digital experiences. My work is centred on backend engineering with Java and Spring Boot.</p>
+          <div class="hero-actions reveal delay-3">
+            <a class="button" href="#work">EXPLORE MY WORK <span>↘</span></a>
+            <a class="text-link" href="#about">A LITTLE ABOUT ME <span>↗</span></a>
+          </div>
+          <div class="hero-meta reveal delay-3">
+            <div class="meta-item"><strong>Backend</strong><small>Primary focus</small></div>
+            <div class="meta-item"><strong>Java / Spring</strong><small>Core stack</small></div>
+            <div class="meta-item"><strong>Dhaka, BD</strong><small>Based in</small></div>
+          </div>
+        </div>
+        <div class="hero-art reveal delay-2" aria-label="Abstract monochrome 3D artwork">
+          <div class="art-halo"></div><div class="orbit"></div><div class="orbit two"></div><div class="orb"></div>
+          <span class="art-note top">FORM / FUNCTION / DETAIL</span>
+          <span class="art-note bottom">INDEPENDENT THINKING — 001</span>
+        </div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE</div>
+    </section>
+
+    <div class="intro-strip">
+      <div class="wrap strip-inner"><span>Backend engineering</span><span>Clean architecture</span><span>Problem solving</span><span>Continuous learning</span></div>
+    </div>
+
+    <section class="section projects" id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected work</span><h2>Ideas turned<br />into systems.</h2></div>
+          <span class="section-index">01 / 05</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-visual visual-one"><span class="project-number">PROJECT / 001</span><div class="window"><div class="window-bar"><i></i><i></i><i></i></div><div class="window-content"><div class="window-sidebar"></div><div class="window-lines"><b></b><span></span><span></span><b></b><span></span></div></div></div></div>
+            <div class="project-meta"><h3>Library Management</h3><span class="project-type">Personal project</span></div>
+            <p class="project-desc">A local library workflow application focused on organising books, member records and lending activity.</p>
+            <div class="tags"><span class="tag">APPLICATION</span><span class="tag">MANAGEMENT SYSTEM</span></div>
+          </article>
+          <article class="project-card reveal delay-1">
+            <div class="project-visual visual-two"><span class="project-number">PROJECT / 002</span><div class="stack-shape"><span></span><span></span><span></span></div></div>
+            <div class="project-meta"><h3>Enterprise Workflows</h3><span class="project-type">Professional experience</span></div>
+            <p class="project-desc">Backend-focused engineering across business workflows, API integrations and data-driven application features.</p>
+            <div class="tags"><span class="tag">BACKEND</span><span class="tag">API DESIGN</span><span class="tag">JAVA</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-visual visual-three"><span class="project-number">PROJECT / 003</span><div class="code-sheet"><small>service.java</small><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="project-meta"><h3>Backend Experiments</h3><span class="project-type">Learning & development</span></div>
+            <p class="project-desc">A collection of practical explorations around REST APIs, application structure and backend development patterns.</p>
+            <div class="tags"><span class="tag">SPRING BOOT</span><span class="tag">REST</span><span class="tag">EXPERIMENTS</span></div>
+          </article>
+          <article class="project-card reveal delay-1">
+            <div class="project-visual visual-four"><span class="project-number">PROJECT / 004</span><div class="four-circle"></div></div>
+            <div class="project-meta"><h3>More in the works</h3><span class="project-type">Coming next</span></div>
+            <p class="project-desc">New builds, technical explorations and selected work will find their place here as they take shape.</p>
+            <div class="tags"><span class="tag">IN PROGRESS</span><span class="tag">NEXT CHAPTER</span></div>
+          </article>
+        </div>
+        <p class="project-footnote">PROJECT NOTE — Selected professional work is described at a high level. Add public screenshots, repository links and verified project details before publishing.</p>
+      </div>
+    </section>
+
+    <section class="section" id="expertise">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="eyebrow">What I work with</span><h2>Tools for<br />thoughtful work.</h2></div><span class="section-index">02 / 05</span></div>
+        <div class="expertise-grid">
+          <p class="expertise-intro reveal">I enjoy working across the application stack, with a particular interest in backend systems, maintainable code and the engineering decisions that make products dependable.</p>
+          <div class="skill-list">
+            <div class="skill-row reveal"><span class="skill-num">01</span><div><h3>Backend Development</h3><p>Java · Spring Boot · REST APIs</p></div><span class="skill-arrow">↗</span></div>
+            <div class="skill-row reveal"><span class="skill-num">02</span><div><h3>Frontend Development</h3><p>Angular · TypeScript · JavaScript</p></div><span class="skill-arrow">↗</span></div>
+            <div class="skill-row reveal"><span class="skill-num">03</span><div><h3>Data & Persistence</h3><p>PostgreSQL · SQL · Data modelling</p></div><span class="skill-arrow">↗</span></div>
+            <div class="skill-row reveal"><span class="skill-num">04</span><div><h3>Tools & Workflow</h3><p>Git · GitHub · API integration</p></div><span class="skill-arrow">↗</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="eyebrow">The journey so far</span><h2>Learning by<br />building.</h2></div><span class="section-index">03 / 05</span></div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2026 — Present</div>
+            <div class="timeline-content"><h3>Software Engineer</h3><div class="org">Backend-focused software development</div><p>Working primarily on backend development, building application features and contributing to software for real-world business workflows.</p></div>
+            <span class="timeline-mark">↗</span>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">Internship</div>
+            <div class="timeline-content"><h3>Java Developer Intern</h3><div class="org">Aspire to Innovate (a2i)</div><p>Developed practical Java experience and strengthened my understanding of enterprise-level Spring Boot development through project work.</p></div>
+            <span class="timeline-mark">↗</span>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">August 2026</div>
+            <div class="timeline-content"><h3>B.Sc. in Computing & Information System</h3><div class="org">Daffodil International University</div><p>Completed an undergraduate degree focused on computing, information systems and software development fundamentals.</p></div>
+            <span class="timeline-mark">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head reveal"><div><span class="eyebrow">A little about me</span><h2>Curious by nature.<br />Engineer by craft.</h2></div><span class="section-index">04 / 05</span></div>
+        <div class="about-grid">
+          <div class="about-statement reveal">I care about making software that is <em>useful, reliable</em> and built with intention.</div>
+          <div class="reveal delay-1">
+            <p class="about-copy">I'm Fuad, a software engineer with a backend-first mindset. I enjoy understanding how systems work, turning requirements into practical solutions and learning the details behind good software. Outside development, I enjoy cricket, badminton, football, anime and competitive games.</p>
+            <div class="about-facts">
+              <div class="fact"><small>Education</small><strong>B.Sc. — CIS</strong></div>
+              <div class="fact"><small>Based in</small><strong>Dhaka, Bangladesh</strong></div>
+              <div class="fact"><small>Primary language</small><strong>Java</strong></div>
+              <div class="fact"><small>Current focus</small><strong>Backend engineering</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-main">
+          <div class="reveal"><span class="eyebrow">Have a project in mind?</span><h2>Let's make<br />it <span>meaningful.</span></h2></div>
+          <div class="contact-aside reveal delay-1">Interested in thoughtful engineering, useful products and good conversations. Reach out or explore my code.<br /><a class="button" href="https://github.com/fuwad7" target="_blank" rel="noreferrer">VISIT GITHUB <span>↗</span></a></div>
+        </div>
+        <footer class="footer"><span>© <span id="year"></span> Fuad Hasan</span><span>Designed with clarity & intention.</span><div class="footer-links"><a href="https://github.com/fuwad7" target="_blank" rel="noreferrer">GitHub ↗</a><a href="#home">Back to top ↑</a></div></footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Progressive enhancement: reveal sections as they enter the viewport.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    // Thin page progress indicator.
+    const progress = document.getElementById('progress');
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const amount = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${amount}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // Mobile navigation.
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('menu-open');
+    }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
