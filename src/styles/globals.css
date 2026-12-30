@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  /* Principle 21: Keep the Focus Ring */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-near-black);
+    outline-offset: var(--focus-ring-offset);
+    border-radius: var(--radius-xs);
+  }
+
+  .surface-dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  /* Principle 17: Slashed Zeros in Code */
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: slashed-zero;
+    font-feature-settings: "zero" 1;
+  }
+
+  /* Principle 22: Nothing Scrolls Sideways */
+  img,
+  svg,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-near-black);
+    color: var(--color-white);
+  }
+}
+
+/* Principle 01: Pulse to Confirm */
+@keyframes pulse-confirm {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(11, 11, 11, 0.25);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 6px rgba(11, 11, 11, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(11, 11, 11, 0);
+  }
+}
+
+.animate-pulse-confirm {
+  animation: pulse-confirm 380ms var(--ease-out-editorial);
+}
+
+/* Principle 16: Eased Gradients (Subtle neutral editorial gradient) */
+.editorial-gradient-light {
+  background: linear-gradient(
+    180deg,
+    var(--color-off-white) 0%,
+    #EFEFED 55%,
+    var(--color-off-white) 100%
+  );
+}
+
+.editorial-gradient-dark {
+  background: linear-gradient(
+    180deg,
+    var(--color-charcoal) 0%,
+    var(--color-near-black) 100%
+  );
+}
+
+/* Principle 27: Hang the Quote Marks */
+.hanging-quote {
+  position: relative;
+}
+
+.hanging-quote::before {
+  content: "“";
+  position: absolute;
+  left: -0.65em;
+  top: -0.18em;
+  font-size: 3.25rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--color-light-gray);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 640px) {
+  .hanging-quote::before {
+    position: static;
+    display: block;
+    margin-bottom: -0.5rem;
+    font-size: 2.5rem;
+  }
+}
+
+/* Principle 13: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

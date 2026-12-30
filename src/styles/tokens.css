@@ -1,0 +1,75 @@
+:root {
+  /* Strict Monochromatic Palette */
+  --color-near-black: #0B0B0B;
+  --color-charcoal: #171717;
+  --color-dark-gray: #292929;
+  --color-mid-gray: #737373;
+  --color-light-gray: #D4D4D4;
+  --color-off-white: #F5F5F3;
+  --color-white: #FFFFFF;
+
+  /* Semantic Surface & Ink Tokens (Light Editorial Default) */
+  --bg-page: var(--color-off-white);
+  --bg-surface: var(--color-white);
+  --bg-surface-subtle: #EFEFED;
+  --bg-dark: var(--color-charcoal);
+  --bg-dark-elevated: var(--color-dark-gray);
+  --bg-code: var(--color-near-black);
+
+  --text-primary: var(--color-near-black);
+  --text-secondary: #3D3D3D;
+  --text-muted: #595959;
+  --text-subtle: var(--color-mid-gray);
+  --text-on-dark: var(--color-off-white);
+  --text-on-dark-muted: #A3A3A3;
+
+  --border-subtle: #E4E4E0;
+  --border-default: var(--color-light-gray);
+  --border-strong: var(--color-near-black);
+  --border-dark: #2E2E2E;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-3xl: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --text-hero: clamp(2.5rem, 1.8rem + 3.2vw, 4.75rem);
+
+  /* Layout & Container */
+  --container-max: 1200px;
+  --container-prose: 72ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Spacing & Radius (Editorial: crisp, minimal radii) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Neutral Shadows (Principle 26: Tint Shadows on Color) */
+  --shadow-subtle: 0 1px 2px rgba(11, 11, 11, 0.04);
+  --shadow-card: 0 4px 16px rgba(11, 11, 11, 0.05);
+  --shadow-elevated: 0 12px 32px rgba(11, 11, 11, 0.08);
+  --shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Motion Tokens (Principle 13: 24+ FPS, transform/opacity) */
+  --duration-micro: 150ms;
+  --duration-button: 180ms;
+  --duration-card: 240ms;
+  --duration-reveal: 480ms;
+  --duration-page: 260ms;
+  --ease-out-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Focus Ring (Principle 21: Keep the Focus Ring) */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
+
